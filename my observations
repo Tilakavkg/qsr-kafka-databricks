@@ -1,0 +1,14 @@
+
+docker compose config - check the .yml file was configured correctly
+
+Docker compose pull -- this didn't work so pulled the images separately and had to run multiple times to pull the kafka and zookeeper images.
+
+docker pull confluentinc/cp-zookeeper:7.6.1
+docker pull confluentinc/cp-kafka:7.6.1
+
+docker compose up -d   (container status)
+  
+created kafka topic "orders" using:
+'''
+docker exec qsr-kafka kafka-topics --create --topic orders --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+'''
