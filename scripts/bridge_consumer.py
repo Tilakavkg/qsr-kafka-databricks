@@ -10,14 +10,18 @@ from databricks.sdk import WorkspaceClient
 from dotenv import load_dotenv
 
 
-TOPICS = ("qsr.orders", "qsr.payments")
-DEFAULT_VOLUME_ROOT = "/Volumes/main/qsr_kafka/landing"
+# confluent-kafka Consumer.subscribe requires a list of Unicode topic names.
+TOPICS = ["qsr.orders", "qsr.payments"]
+# Keep this root aligned with the Auto Loader sources.  The catalog may be
+# changed through DATABRICKS_VOLUME_ROOT without changing the code.
+DEFAULT_VOLUME_ROOT = "/Volumes/main/qsr_stream/landing"
 
 
 def make_filename(topic):
-    name = topic.rsplit(".", 1)[-1]
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    return f"{name}-{timestamp}-{uuid4().hex[:8]}.json"
+    # Include the complete Kafka topic.  The UUID means a retry always creates
+    # a new object rather than overwriting a file Auto Loader may have read.
+    return f"{topic}-{timestamp}-{uuid4().hex[:8]}.json"
 
 
 def upload_batch(workspace, volume_root, topic, records):
