@@ -22,10 +22,10 @@ workspace = WorkspaceClient(
     token=token
 )
 
-# This directory is deliberately outside landing/.  Auto Loader must never
-# discover a connectivity-check object as an order event.
+# This directory is deliberately outside the Auto Loader source directories
+# (landing/orders and landing/payments), but remains inside the same Volume.
 volume_root = os.getenv("DATABRICKS_VOLUME_ROOT", "/Volumes/main/qsr_stream/landing")
-volume_path = f"{volume_root.rsplit('/landing', 1)[0]}/connectivity-checks"
+volume_path = f"{volume_root.rstrip('/')}/connectivity-checks"
 try:
     workspace.files.create_directory(volume_path)
 except ResourceAlreadyExists:

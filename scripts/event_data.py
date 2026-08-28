@@ -23,9 +23,9 @@ def load_menu(path):
     if not rows or "item_id" not in rows[0]:
         raise ValueError(f"{path} must contain an item_id column")
 
-    price_column = next((name for name in ("unit_price", "price") if name in rows[0]), None)
+    price_column = next((name for name in ("unit_price", "price", "base_price") if name in rows[0]), None)
     if price_column is None:
-        raise ValueError(f"{path} must contain a unit_price or price column")
+        raise ValueError(f"{path} must contain a unit_price, price, or base_price column")
     return [(row["item_id"], float(row[price_column])) for row in rows]
 
 

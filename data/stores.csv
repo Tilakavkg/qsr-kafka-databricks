@@ -1,9 +1,9 @@
-store_id,store_name,city
-STR-001,Spice Route Kitchens Bengaluru Indiranagar,Bengaluru
-STR-002,Spice Route Kitchens Mumbai Andheri,Mumbai
-STR-003,Spice Route Kitchens Delhi Connaught Place,Delhi
-STR-004,Spice Route Kitchens Chennai T Nagar,Chennai
-STR-005,Spice Route Kitchens Hyderabad Banjara Hills,Hyderabad
-STR-006,Spice Route Kitchens Pune Koregaon Park,Pune
-STR-007,Spice Route Kitchens Kolkata Park Street,Kolkata
-STR-008,Spice Route Kitchens Ahmedabad Navrangpura,Ahmedabad
+store_id,store_name,city,region,opened_date
+STR-01,Spice Route Andheri,Mumbai,West,2023-01-15
+STR-02,Spice Route Connaught,Delhi,North,2023-03-20
+STR-03,Spice Route Koramangala,Bengaluru,South,2023-02-10
+STR-04,Spice Route T-Nagar,Chennai,South,2023-04-05
+STR-05,Spice Route Salt Lake,Kolkata,East,2023-05-12
+STR-06,Spice Route Banjara,Hyderabad,South,2023-06-18
+STR-07,Spice Route FC Road,Pune,West,2023-07-22
+STR-08,Spice Route Satellite,Ahmedabad,West,2023-08-30
